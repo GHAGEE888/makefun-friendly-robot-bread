@@ -5910,13 +5910,13 @@ IMAGE_BASE64 = (
 
 
 def main() -> None:
-    output_dir = Path("/output")
+    data = base64.b64decode(IMAGE_BASE64)
+    output_path = Path("/output/entry.png")
     try:
-        output_dir.mkdir(parents=True, exist_ok=True)
-        output_path = output_dir / "entry.png"
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_bytes(data)
     except OSError:
-        output_path = Path("entry.png")
-    output_path.write_bytes(base64.b64decode(IMAGE_BASE64))
+        Path("entry.png").write_bytes(data)
 
 
 if __name__ == "__main__":
